@@ -126,6 +126,10 @@ obj.rotateZ(-0.3);
 scene.add(obj);
 
 //Задача А02 - Количка с плодове
+geometry = new THREE.CircleGeometry(6);
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(1,1,1);
+scene.add(obj);
 
 function animate()
 {
