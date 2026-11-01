@@ -7,7 +7,7 @@ import { OrbitControls } from
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x87CEEB);
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
-camera.position.set(8, 6, 10);
+camera.position.set(3, 1, 5);
 const light = new THREE.HemisphereLight(0xffffff, 0.5);
 scene.add(light);
 
@@ -126,9 +126,20 @@ obj.rotateZ(-0.3);
 scene.add(obj);
 
 //Задача А02 - Количка с плодове
-geometry = new THREE.CircleGeometry(6);
+geometry = new THREE.TorusGeometry(0.05, 0.03);
 obj = new THREE.Mesh(geometry, material);
-obj.position.set(1,1,1);
+obj.position.set(2.5, 0.13, 2.5);
+scene.add(obj);
+
+geometry = new THREE.CircleGeometry(0.05);
+//Научих с ИИ, че за да виждам кръга от двете страни, трябва да добавя side: THREE.DoubleSide, понеже по подразбиране се вижда само погледнат отпред.
+material = new THREE.MeshStandardMaterial({color: 0x7FFFD4, side: THREE.DoubleSide});
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(2.5, 0.13, 2.52);
+scene.add(obj);
+
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(2.5, 0.13, 2.48);
 scene.add(obj);
 
 function animate()
