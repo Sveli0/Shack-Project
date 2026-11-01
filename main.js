@@ -142,6 +142,68 @@ obj = new THREE.Mesh(geometry, material);
 obj.position.set(2.5, 0.13, 2.48);
 scene.add(obj);
 
+geometry = new THREE.CapsuleGeometry(0.01, 0.12);
+obj = new THREE.Mesh(geometry, material);
+obj.rotateX(1.6);
+obj.position.set(2.5, 0.13, 2.5);
+scene.add(obj);
+
+geometry = new THREE.CapsuleGeometry(0.01, 0.2);
+obj = new THREE.Mesh(geometry, material);
+obj.rotateZ(-0.9);
+obj.position.set(2.58, 0.19, 2.55);
+scene.add(obj);
+
+geometry = new THREE.CapsuleGeometry(0.01, 0.2);
+obj = new THREE.Mesh(geometry, material);
+obj.rotateZ(-0.9);
+obj.position.set(2.58, 0.19, 2.45);
+scene.add(obj);
+
+geometry = new THREE.ConeGeometry(0.3, 0.15, 4, 1, true);
+obj = new THREE.Mesh(geometry, material);
+obj.rotateY(0.8);
+obj.rotateZ(3.1);
+obj.position.set(2.76, 0.26, 2.5);
+scene.add(obj);
+
+geometry = new THREE.CapsuleGeometry(0.01, 0.3);
+obj = new THREE.Mesh(geometry, material);
+obj.rotateZ(0.88);
+obj.position.set(2.78, 0.15, 2.55);
+scene.add(obj);
+
+geometry = new THREE.CapsuleGeometry(0.01, 0.3);
+obj = new THREE.Mesh(geometry, material);
+obj.rotateZ(0.88);
+obj.position.set(2.78, 0.15, 2.45);
+scene.add(obj);
+
+geometry = new THREE.CapsuleGeometry(0.01, 0.23);
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(2.9, 0.16, 2.55);
+scene.add(obj);
+
+geometry = new THREE.CapsuleGeometry(0.01, 0.23);
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(2.9, 0.16, 2.45);
+scene.add(obj);
+
+geometry = new THREE.CapsuleGeometry(0.01, 0.23);
+obj = new THREE.Mesh(geometry, material);
+obj.rotateY(-0.4);
+obj.rotateZ(-1.2);
+obj.position.set(3, 0.31, 2.59);
+scene.add(obj);
+
+geometry = new THREE.CapsuleGeometry(0.01, 0.23);
+obj = new THREE.Mesh(geometry, material);
+obj.rotateY(0.4);
+obj.rotateZ(-1.2);
+obj.position.set(3, 0.31, 2.41);
+scene.add(obj);
+
+
 function animate()
 {
     requestAnimationFrame(animate);
