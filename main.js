@@ -8,8 +8,12 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x87CEEB);
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
 camera.position.set(3, 1, 5);
-const light = new THREE.HemisphereLight(0xffffff, 0.5);
+
+const light = new THREE.DirectionalLight(0xffffff, 0.5);
+light.position.set(5, 10, 7);
 scene.add(light);
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.1);
+scene.add(ambientLight);
 
 const renderer = new THREE.WebGLRenderer();
 renderer.setSize(window.innerWidth, window.innerHeight);
