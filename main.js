@@ -207,6 +207,40 @@ obj.rotateZ(-1.2);
 obj.position.set(3, 0.31, 2.41);
 scene.add(obj);
 
+geometry = new THREE.SphereGeometry(0.03);
+material = new THREE.MeshStandardMaterial({color: 0xFF0000});
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(2.76, 0.22, 2.49);
+scene.add(obj);
+
+geometry = new THREE.CapsuleGeometry(0.002, 0.03);
+material = new THREE.MeshStandardMaterial({color: 0xA52A2A});
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(2.76, 0.25, 2.49);
+scene.add(obj);
+
+var banana = new THREE.Group();
+scene.add(banana);
+geometry = new THREE.ConeGeometry(0.04, 0.08, 5, 1);
+material = new THREE.MeshStandardMaterial({color: 0xFFFF00});
+var topPart = new THREE.Mesh(geometry, material);
+topPart.position.set(2, 1, 2);
+banana.add(topPart);
+geometry = new THREE.ConeGeometry(0.04, 0.16, 5, 1);
+material = new THREE.MeshStandardMaterial({color: 0xFFFF00});
+var bottomPart = new THREE.Mesh(geometry, material);
+bottomPart.position.set(2, 0.88, 2);
+bottomPart.rotateZ(3.15);
+banana.add(bottomPart);
+geometry = new THREE.CapsuleGeometry(0.003, 0.03);
+material = new THREE.MeshStandardMaterial({color: 0xA52A2A});
+var drujka = new THREE.Mesh(geometry, material);
+drujka.position.set(1.995, 1.05, 2);
+drujka.rotateZ(0.3);
+banana.add(drujka);
+banana.rotateZ(-0.7);
+banana.position.set(0.72, 0.87, 0.52);
+scene.add(banana);
 
 function animate()
 {
