@@ -7,7 +7,7 @@ import { OrbitControls } from
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x87CEEB);
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
-camera.position.set(3, 1, 5);
+camera.position.set(10, 3, 6);
 
 const light = new THREE.DirectionalLight(0xffffff, 0.5);
 light.position.set(5, 10, 7);
@@ -19,10 +19,10 @@ const renderer = new THREE.WebGLRenderer();
 renderer.setSize(window.innerWidth, window.innerHeight);
 document.body.appendChild(renderer.domElement);
 
-var geometry = new THREE.BoxGeometry(7, 0.1, 7);
+var geometry = new THREE.BoxGeometry(15, 0.1, 11);
 var material = new THREE.MeshStandardMaterial({color: 0xC0C0C0});
 var obj = new THREE.Mesh(geometry, material);
-obj.position.set(1, 0, 0);
+obj.position.set(5, 0, -2);
 scene.add(obj);
 
 geometry = new THREE.BoxGeometry(3, 2, 0.1);  
@@ -158,7 +158,6 @@ obj.rotateZ(-0.9);
 obj.position.set(2.58, 0.19, 2.55);
 scene.add(obj);
 
-geometry = new THREE.CapsuleGeometry(0.01, 0.2);
 obj = new THREE.Mesh(geometry, material);
 obj.rotateZ(-0.9);
 obj.position.set(2.58, 0.19, 2.45);
@@ -177,7 +176,6 @@ obj.rotateZ(0.88);
 obj.position.set(2.78, 0.15, 2.55);
 scene.add(obj);
 
-geometry = new THREE.CapsuleGeometry(0.01, 0.3);
 obj = new THREE.Mesh(geometry, material);
 obj.rotateZ(0.88);
 obj.position.set(2.78, 0.15, 2.45);
@@ -188,19 +186,16 @@ obj = new THREE.Mesh(geometry, material);
 obj.position.set(2.9, 0.16, 2.55);
 scene.add(obj);
 
-geometry = new THREE.CapsuleGeometry(0.01, 0.23);
 obj = new THREE.Mesh(geometry, material);
 obj.position.set(2.9, 0.16, 2.45);
 scene.add(obj);
 
-geometry = new THREE.CapsuleGeometry(0.01, 0.23);
 obj = new THREE.Mesh(geometry, material);
 obj.rotateY(-0.4);
 obj.rotateZ(-1.2);
 obj.position.set(3, 0.31, 2.59);
 scene.add(obj);
 
-geometry = new THREE.CapsuleGeometry(0.01, 0.23);
 obj = new THREE.Mesh(geometry, material);
 obj.rotateY(0.4);
 obj.rotateZ(-1.2);
@@ -241,6 +236,59 @@ banana.add(drujka);
 banana.rotateZ(-0.7);
 banana.position.set(0.72, 0.87, 0.52);
 scene.add(banana);
+
+//Задача А03 - Плевня и лампи.
+geometry = new THREE.BoxGeometry(0.1, 2.5, 5);
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(5, 1.3, -3);
+scene.add(obj);
+
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(10, 1.3, -3);
+scene.add(obj);
+
+geometry = new THREE.BoxGeometry(5, 2.5, 0.1);
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(7.5, 1.3, -5.45);
+scene.add(obj);
+
+geometry = new THREE.BoxGeometry(1, 2.5, 0.1);
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(5.5, 1.3, -0.55);
+scene.add(obj);
+
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(9.5, 1.3, -0.55);
+scene.add(obj);
+
+geometry = new THREE.BoxGeometry(0.1, 2.5, 0.1);
+material = new THREE.MeshStandardMaterial({color: 0xFFFFFF});
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(6.05, 1.3, -0.55);
+scene.add(obj);
+
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(8.95, 1.3, -0.55);
+scene.add(obj);
+
+geometry = new THREE.BoxGeometry(0.2, 2.5, 0.1);
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(7.5, 1.3, -0.55);
+scene.add(obj);
+
+geometry = new THREE.BoxGeometry(3, 0.1, 0.1);
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(7.5, 2.5, -0.55);
+scene.add(obj);
+
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(7.5, 0.1, -0.55);
+scene.add(obj);
+
+/*const pointLight = new THREE.PointLight(0xffffff, 2);
+pointLight.position.set(1,1,2.5);
+scene.add(pointLight);*/
+
 
 function animate()
 {
