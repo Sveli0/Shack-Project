@@ -285,6 +285,40 @@ obj = new THREE.Mesh(geometry, material);
 obj.position.set(7.5, 0.1, -0.55);
 scene.add(obj);
 
+geometry = new THREE.BoxGeometry(1.3, 2.3, 0.1);
+material = new THREE.MeshStandardMaterial({color: 0xA52A2A});
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(6.75, 1.3, -0.55);
+scene.add(obj);
+
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(8.25, 1.3, -0.55);
+scene.add(obj);
+
+geometry = new THREE.BoxGeometry(5.1, 0.1, 5);
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(7.5, 2.6, -3);
+scene.add(obj);
+
+geometry = new THREE.BoxGeometry(0.1, 2, 5);
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(6, 3.6, -3);
+scene.add(obj);
+
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(9, 3.6, -3);
+scene.add(obj);
+
+geometry = new THREE.BoxGeometry(3, 2, 0.1);
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(7.5, 3.6, -5.45);
+scene.add(obj);
+
+obj = new THREE.Mesh(geometry, material);
+obj.position.set(7.5, 3.6, -0.55);
+scene.add(obj);
+
+
 /*const pointLight = new THREE.PointLight(0xffffff, 2);
 pointLight.position.set(1,1,2.5);
 scene.add(pointLight);*/
