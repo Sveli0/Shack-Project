@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-
-import { OrbitControls } from
-    'three/addons/controls/OrbitControls.js';
+//import { CSG } from 'csg/CSG.js';
+import { CSG } from 'https://cdn.jsdelivr.net/gh/looeee/threejs-csg@main/src/CSG/CSG.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 //Задача А01 - барака. Не е използван ИИ.
 const scene = new THREE.Scene();
@@ -300,23 +300,18 @@ obj = new THREE.Mesh(geometry, material);
 obj.position.set(7.5, 2.6, -3);
 scene.add(obj);
 
-geometry = new THREE.BoxGeometry(0.1, 2, 5);
-obj = new THREE.Mesh(geometry, material);
-obj.position.set(6, 3.6, -3);
-scene.add(obj);
+geometry = new THREE.BoxGeometry(3, 2, 5);
+var outer = new THREE.Mesh(geometry);
 
-obj = new THREE.Mesh(geometry, material);
-obj.position.set(9, 3.6, -3);
-scene.add(obj);
+geometry = new THREE.BoxGeometry(2.5, 2, 4.5);
+var inner = new THREE.Mesh(geometry);
 
-geometry = new THREE.BoxGeometry(3, 2, 0.1);
-obj = new THREE.Mesh(geometry, material);
-obj.position.set(7.5, 3.6, -5.45);
-scene.add(obj);
-
-obj = new THREE.Mesh(geometry, material);
-obj.position.set(7.5, 3.6, -0.55);
-scene.add(obj);
+var csg = new CSG();
+csg.subtract( [outer, inner] );
+var secondFloor = csg.toMesh();
+secondFloor.material = material;
+secondFloor.position.set(7.4, 3.65, -3);
+scene.add(secondFloor);
 
 
 /*const pointLight = new THREE.PointLight(0xffffff, 2);
