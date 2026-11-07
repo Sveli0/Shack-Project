@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 //import { CSG } from 'csg/CSG.js';
-import { CSG } from 'https://cdn.jsdelivr.net/gh/looeee/threejs-csg@main/src/CSG/CSG.js';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import {CSG} from 'https://cdn.jsdelivr.net/gh/looeee/threejs-csg@main/src/CSG/CSG.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
-//Задача А01 - барака. Не е използван ИИ.
+// Задача А01 - барака. Не е използван ИИ.
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x1C1C1C);
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
@@ -129,14 +129,16 @@ obj.rotateX(-0.2);
 obj.rotateZ(-0.3);
 scene.add(obj);
 
-//Задача А02 - Количка с плодове
+// Задача А02 - Количка с плодове. Използван е ИИ.
 geometry = new THREE.TorusGeometry(0.05, 0.03);
 obj = new THREE.Mesh(geometry, material);
 obj.position.set(2.5, 0.13, 2.5);
 scene.add(obj);
 
 geometry = new THREE.CircleGeometry(0.05);
-//Научих с ИИ, че за да виждам кръга от двете страни, трябва да добавя side: THREE.DoubleSide, понеже по подразбиране се вижда само погледнат отпред.
+// Научих с ИИ, че за да виждам кръга от двете страни, трябва да добавя
+// side: THREE.DoubleSide, понеже по подразбиране се вижда само
+// погледнат отпред.
 material = new THREE.MeshStandardMaterial({color: 0x7FFFD4, side: THREE.DoubleSide});
 obj = new THREE.Mesh(geometry, material);
 obj.position.set(2.5, 0.13, 2.52);
@@ -237,7 +239,8 @@ banana.rotateZ(-0.7);
 banana.position.set(0.72, 0.87, 0.52);
 scene.add(banana);
 
-//Задача А03 - Плевня и лампи.
+// Задача А03 - Плевня и лампи.
+// Използван е ИИ за характеристиките на сферата на лампата.
 geometry = new THREE.BoxGeometry(0.1, 2.5, 5);
 obj = new THREE.Mesh(geometry, material);
 obj.position.set(5, 1.3, -3);
@@ -361,6 +364,7 @@ var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9), material)
 var sphere = new THREE.Mesh(new THREE.SphereGeometry(0.13));
 var holdPole = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.02, 16, 100, 3.2), material);
 var upperHold = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.1), material);
+// ИИ ми помогна с характеристиките на материала за сферата, за да изглежда светлината от лампата по-реалистично.
 sphere.material = new THREE.MeshStandardMaterial({color: 0xfff5e6,emissive: 0xffaa00,emissiveIntensity: 1, transparent:true, opacity: 0.3, transmission: 9});
 foundation.position.set(0, 0.1);
 pole.position.set(0, 0.55);

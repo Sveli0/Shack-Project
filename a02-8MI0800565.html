@@ -25,17 +25,17 @@
 
 <body>
   <script type="module">
-    import * as THREE from 'three';
 
     // Използван е ИИ. С негова помощ:
     // А01: Върнах се и подобрих осветлението от първата задача.
     // А02: Научих, че кръг CircleGeometry по подразбиране се вижда само от предният край.
     // Линк към сесията: https://share.gemini.google/hf9F9lvxr65G
 
-    import { OrbitControls } from
+    import * as THREE from 'three';
+    import {OrbitControls} from
       'three/addons/controls/OrbitControls.js';
 
-    //Задача А01 - барака.
+    // Задача А01 - барака.
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x87CEEB);
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
@@ -163,7 +163,7 @@
     obj.rotateZ(-0.3);
     scene.add(obj);
 
-    //Задача А02 - Количка с плодове.
+    // Задача А02 - Количка с плодове. Използван е ИИ.
     geometry = new THREE.TorusGeometry(0.05, 0.03);
     obj = new THREE.Mesh(geometry, material);
     obj.position.set(2.5, 0.13, 2.5);
