@@ -356,24 +356,27 @@ scene.add(windowGlass);
 
 var lamp = new THREE.Group();
 material = new THREE.MeshStandardMaterial({color: 0x34282C});
-var foundation = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.2, 0.1, 15), material);
-var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1), material);
+var foundation = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.2, 0.1, 16), material);
+var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9), material);
 var sphere = new THREE.Mesh(new THREE.SphereGeometry(0.13));
-var holdPole = new THREE.Mesh(new THREE.TorusGeometry(), material);
+var holdPole = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.02, 16, 100, 3.2), material);
+var upperHold = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.1), material);
 sphere.material = new THREE.MeshStandardMaterial({color: 0xffffff, transparent:true, opacity: 0.3});
-foundation.position.set(3, 0.5, 3);
-pole.position.set(3, 1, 3);
-sphere.position.set(3, 1.63, 3);
-holdPole.position.set(3, 1.6, 3);
-scene.add(holdPole);
-scene.add(sphere);
-scene.add(pole);
-scene.add(foundation);
-
-/*const pointLight = new THREE.PointLight(0xffffff, 2);
-pointLight.position.set(1,1,2.5);
-scene.add(pointLight);*/
-
+foundation.position.set(0, 0.1);
+pole.position.set(0, 0.55);
+sphere.position.set(0, 1.13);
+holdPole.position.set(0, 1.13);
+holdPole.rotateZ(1.5);
+upperHold.position.set(0, 1.3);
+const lampLight = new THREE.PointLight(0xffffff, 2);
+lampLight.position.set(0, 1.15);
+lamp.add(foundation, pole, sphere, holdPole, upperHold, lampLight);
+scene.add(lamp);
+lamp.position.set(5.5, 0);
+lamp.rotateY(-1.5);
+lamp = lamp.clone();
+scene.add(lamp);
+lamp.position.set(9.5, 0)
 
 function animate()
 {
