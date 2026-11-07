@@ -354,6 +354,21 @@ windowGlass.material = new THREE.MeshStandardMaterial({color: 0xffffff, transpar
 windowGlass.position.set(7.5, 3.65, -0.62);
 scene.add(windowGlass);
 
+var lamp = new THREE.Group();
+material = new THREE.MeshStandardMaterial({color: 0x34282C});
+var foundation = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.2, 0.1, 15), material);
+var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1), material);
+var sphere = new THREE.Mesh(new THREE.SphereGeometry(0.13));
+var holdPole = new THREE.Mesh(new THREE.TorusGeometry(), material);
+sphere.material = new THREE.MeshStandardMaterial({color: 0xffffff, transparent:true, opacity: 0.3});
+foundation.position.set(3, 0.5, 3);
+pole.position.set(3, 1, 3);
+sphere.position.set(3, 1.63, 3);
+holdPole.position.set(3, 1.6, 3);
+scene.add(holdPole);
+scene.add(sphere);
+scene.add(pole);
+scene.add(foundation);
 
 /*const pointLight = new THREE.PointLight(0xffffff, 2);
 pointLight.position.set(1,1,2.5);
