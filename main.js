@@ -5,14 +5,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 //Задача А01 - барака. Не е използван ИИ.
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x87CEEB);
+scene.background = new THREE.Color(0x1C1C1C);
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
 camera.position.set(10, 3, 6);
 
-const light = new THREE.DirectionalLight(0xffffff, 0.5);
+const light = new THREE.DirectionalLight(0xffffff, 0.05);
 light.position.set(5, 10, 7);
 scene.add(light);
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.1);
+const ambientLight = new THREE.AmbientLight(0xffffff, 0);
 scene.add(ambientLight);
 
 const renderer = new THREE.WebGLRenderer();
@@ -350,7 +350,7 @@ var windowFrame = csg.toMesh();
 scene.add(windowFrame);
 windowFrame.position.set(7.5, 3.65, -0.62);
 
-windowGlass.material = new THREE.MeshStandardMaterial({color: 0xffffff, transparent: true, opacity: 0.3});
+windowGlass.material = new THREE.MeshStandardMaterial({color: 0xffffff, transparent: true, opacity: 0.3, transmission: 0.9});
 windowGlass.position.set(7.5, 3.65, -0.62);
 scene.add(windowGlass);
 
@@ -361,15 +361,15 @@ var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9), material)
 var sphere = new THREE.Mesh(new THREE.SphereGeometry(0.13));
 var holdPole = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.02, 16, 100, 3.2), material);
 var upperHold = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.1), material);
-sphere.material = new THREE.MeshStandardMaterial({color: 0xffffff, transparent:true, opacity: 0.3});
+sphere.material = new THREE.MeshStandardMaterial({color: 0xfff5e6,emissive: 0xffaa00,emissiveIntensity: 1, transparent:true, opacity: 0.3, transmission: 9});
 foundation.position.set(0, 0.1);
 pole.position.set(0, 0.55);
 sphere.position.set(0, 1.13);
 holdPole.position.set(0, 1.13);
 holdPole.rotateZ(1.5);
 upperHold.position.set(0, 1.3);
-const lampLight = new THREE.PointLight(0xffffff, 2);
-lampLight.position.set(0, 1.15);
+const lampLight = new THREE.PointLight(0xffffff, 3);
+lampLight.position.set(0, 1.15,);
 lamp.add(foundation, pole, sphere, holdPole, upperHold, lampLight);
 scene.add(lamp);
 lamp.position.set(5.5, 0);
