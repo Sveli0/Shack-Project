@@ -262,7 +262,7 @@ obj.position.set(9.5, 1.3, -0.55);
 scene.add(obj);
 
 geometry = new THREE.BoxGeometry(0.1, 2.5, 0.1);
-material = new THREE.MeshStandardMaterial({color: 0xFFFFFF});
+material = new THREE.MeshStandardMaterial({color: 0x3F000F});
 obj = new THREE.Mesh(geometry, material);
 obj.position.set(6.05, 1.3, -0.55);
 scene.add(obj);
@@ -300,18 +300,59 @@ obj = new THREE.Mesh(geometry, material);
 obj.position.set(7.5, 2.6, -3);
 scene.add(obj);
 
-geometry = new THREE.BoxGeometry(3, 2, 5);
+geometry = new THREE.BoxGeometry(3, 3, 5);
 var outer = new THREE.Mesh(geometry);
 
-geometry = new THREE.BoxGeometry(2.5, 2, 4.5);
+geometry = new THREE.BoxGeometry(2.5, 3, 4.5);
 var inner = new THREE.Mesh(geometry);
 
+geometry = new THREE.BoxGeometry(1, 1, 0.5);
+var windowHole = new THREE.Mesh(geometry);
+windowHole.position.set(0.1,-0.5,2.3);
+
+geometry = new THREE.BoxGeometry(2, 4, 6); 
+var leftRoof = new THREE.Mesh(geometry);
+leftRoof.rotateZ(2);
+leftRoof.position.set(-2.1, 1.4, 0);
+
+var rightRoof = new THREE.Mesh(geometry);
+rightRoof.rotateZ(-2);
+rightRoof.position.set(2.2, 1.4, 0);
+
 var csg = new CSG();
-csg.subtract( [outer, inner] );
+csg.subtract([outer, inner, windowHole, leftRoof, rightRoof]);
 var secondFloor = csg.toMesh();
 secondFloor.material = material;
-secondFloor.position.set(7.4, 3.65, -3);
+secondFloor.position.set(7.4, 4.15, -3);
 scene.add(secondFloor);
+
+geometry = new THREE.BoxGeometry(0.2, 3, 6);
+material = new THREE.MeshStandardMaterial({color: 0x3F000F});
+obj = new THREE.Mesh(geometry, material);
+obj.rotateZ(2);
+obj.position.set(6.1, 4.8, -3);
+scene.add(obj);
+
+obj = new THREE.Mesh(geometry, material);
+obj.rotateZ(-2);
+obj.position.set(8.7, 4.8, -3);
+scene.add(obj);
+
+geometry = new THREE.BoxGeometry(1, 1, 0.25);
+var windowFrameOuter = new THREE.Mesh(geometry, material);
+
+geometry = new THREE.BoxGeometry(0.8, 0.8, 0.25);
+var windowGlass = new THREE.Mesh(geometry, material);
+
+csg = new CSG();
+csg.subtract([windowFrameOuter, windowGlass]);
+var windowFrame = csg.toMesh();
+scene.add(windowFrame);
+windowFrame.position.set(7.5, 3.65, -0.62);
+
+windowGlass.material = new THREE.MeshStandardMaterial({color: 0xffffff, transparent: true, opacity: 0.3});
+windowGlass.position.set(7.5, 3.65, -0.62);
+scene.add(windowGlass);
 
 
 /*const pointLight = new THREE.PointLight(0xffffff, 2);
