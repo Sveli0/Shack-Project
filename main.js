@@ -416,12 +416,6 @@ var cutPlank = csg.toMesh();
 var cutPlankRotated = cutPlank.clone();
 cutPlankRotated.rotateY(Math.PI / 2);
 
-buildFence(-3, -3, -8, 8);
-buildFence(-2.9, 4, 7.7, 7.7);
-buildFence(6, 13, 7.7, 7.7);
-buildFence(12.9, 12.9, -8, 8);
-buildFence(-2.9, 13, -8.1, -8.1);
-
 // Знам, че функцията не е добра, но ми свърши работа
 function buildFence(startX, endX, startZ, endZ)
 {
@@ -459,6 +453,22 @@ function buildFence(startX, endX, startZ, endZ)
         obj.position.set((startX + endX) / 2, 0.3, startZ);
     }
 }
+
+buildFence(-3, -3, -8, 8);
+buildFence(-2.9, 4, 7.7, 7.7);
+buildFence(6, 13, 7.7, 7.7);
+buildFence(12.9, 12.9, -8, 8);
+buildFence(-2.9, 13, -8.1, -8.1);
+
+obj = new THREE.Mesh(new THREE.BoxGeometry(1, 1.5, 0.1), material);
+scene.add(obj);
+obj.rotateY(Math.PI / 5);
+obj.position.set(4.4, 0.75, 7.38);
+
+obj = new THREE.Mesh(new THREE.BoxGeometry(1, 1.5, 0.1), material);
+scene.add(obj);
+obj.rotateY(-Math.PI / 5);
+obj.position.set(5.5, 0.75, 7.38);
 
 
 function animate()
