@@ -384,45 +384,62 @@ lamp.position.set(9.5, 0)
 
 // Задача А04 - Не е използван ИИ.
 var plank = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1, 0.2), new THREE.MeshStandardMaterial({color: 0x6F4E37}));
-plank.position.set(-4, 0.5, 2);
 
-var holeOne = new THREE.Mesh(new THREE.BoxGeometry(), material);
-holeOne.position.set(-4, 1.5, 1.8);
-holeOne.rotateX(Math.PI/4);
+var holeOne = new THREE.Mesh(new THREE.BoxGeometry());
+holeOne.position.set(0, 1, -0.2);
+holeOne.rotateX(Math.PI / 4);
 
-var holeTwo = new THREE.Mesh(new THREE.BoxGeometry(), material);
-holeTwo.position.set(-4, 1.5, 2.2);
-holeTwo.rotateX(-Math.PI/4);
+var holeTwo = new THREE.Mesh(new THREE.BoxGeometry());
+holeTwo.position.set(0, 1, 0.2);
+holeTwo.rotateX(-Math.PI / 4);
 
 csg = new CSG();
 csg.subtract([plank, holeOne, holeTwo]);
 var cutPlank = csg.toMesh();
-scene.add(cutPlank);
+var cutPlankRotated = cutPlank.clone();
+cutPlankRotated.rotateY(Math.PI / 2);
 
 
-
-buildFence(1,1,0,7);
+buildFence(-3, -3, -8, 8);
+buildFence(-2.9, 4, 7.7, 7.7);
+buildFence(6, 13, 7.7, 7.7);
+buildFence(12.9, 12.9, -8, 8);
+buildFence(-2.9, 13, -8.1, -8.1);
 
 function buildFence(startX, endX, startY, endY)
 {
     let distance = 0.4;
     if(startX == endX)
     {
-        let position = startY;
-        for(let i = 0; i < (endY - startY) / 2; i++)
+        for(let position = startY; position <= endY; position += distance)
         {
             obj = cutPlank.clone();
             scene.add(obj);
-            obj.position.set(startX, position, 0.5);
-            position += distance;
+            obj.position.set(startX, 0.5, position);
         }
-    }
-    else
-    {
-        for(i = 0; i < (endX - startX) / 2; i++)
-        {
+        obj = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.1, endY - startY - 0.2), new THREE.MeshStandardMaterial({color: 0x6F4E37}));
+        scene.add(obj);
+        obj.position.set(startX, 0.7, (startY + endY) / 2 - 0.2);
 
+        obj = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.1, endY - startY - 0.2), new THREE.MeshStandardMaterial({color: 0x6F4E37}));
+        scene.add(obj);
+        obj.position.set(startX, 0.3, (startY + endY) / 2 - 0.2);
+    }
+    else if(startY == endY)
+    {
+        for(let position = startX; position <= endX; position += distance)
+        {
+            obj = cutPlankRotated.clone();
+            scene.add(obj);
+            obj.position.set(position, 0.5, startY);
         }
+        obj = new THREE.Mesh(new THREE.BoxGeometry(endX - startX - 0.2, 0.1, 0.05), new THREE.MeshStandardMaterial({color: 0x6F4E37}));
+        scene.add(obj);
+        obj.position.set((startX + endX) /2 - 0.2, 0.7, startY);
+
+        obj = new THREE.Mesh(new THREE.BoxGeometry(endX - startX - 0.2, 0.1, 0.05), new THREE.MeshStandardMaterial({color: 0x6F4E37}));
+        scene.add(obj);
+        obj.position.set((startX + endX) /2 - 0.2, 0.3, startY);
     }
 }
 
