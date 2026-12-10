@@ -12,7 +12,7 @@ camera.position.set(10, 3, 6);
 const light = new THREE.DirectionalLight(0xffffff, 0.1);
 light.position.set(5, 10, 7);
 scene.add(light);
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.2);
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
 scene.add(ambientLight);
 
 const renderer = new THREE.WebGLRenderer();
@@ -382,7 +382,7 @@ lamp = lamp.clone();
 scene.add(lamp);
 lamp.position.set(9.5, 0)
 
-// Задача А04 - Не е използван ИИ.
+// Задача А04 - Използван е ИИ.
 material = new THREE.MeshStandardMaterial({color: 0x6F4E37});
 
 var bench = new THREE.Group();
@@ -460,16 +460,38 @@ buildFence(6, 13, 7.7, 7.7);
 buildFence(12.9, 12.9, -8, 8);
 buildFence(-2.9, 13, -8.1, -8.1);
 
-obj = new THREE.Mesh(new THREE.BoxGeometry(1, 1.5, 0.1), material);
-scene.add(obj);
-obj.rotateY(Math.PI / 5);
-obj.position.set(4.4, 0.75, 7.38);
+var yardGate = new THREE.Group();
 
 obj = new THREE.Mesh(new THREE.BoxGeometry(1, 1.5, 0.1), material);
-scene.add(obj);
-obj.rotateY(-Math.PI / 5);
-obj.position.set(5.5, 0.75, 7.38);
+yardGate.add(obj);
 
+obj = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.05, 0.03), new THREE.MeshStandardMaterial({color: 0xC19A6B}));
+obj.rotateY(Math.PI / 2);
+obj.position.set(-0.2, 0, -0.01);
+yardGate.add(obj);
+
+obj = obj.clone();
+obj.position.set(0.4, 0, -0.01)
+yardGate.add(obj);
+
+obj = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.7), new THREE.MeshStandardMaterial({color: 0xC19A6B}));
+obj.rotateZ(Math.PI / 2);
+obj.position.set(0.1, 0, 0.12);
+yardGate.add(obj);
+
+obj = obj.clone();
+obj.position.set(0.1, 0, -0.13)
+yardGate.add(obj);
+
+var yardGateTwo = yardGate.clone();
+scene.add(yardGateTwo);
+yardGateTwo.scale.x = -1;
+yardGateTwo.rotateY(-Math.PI / 2);
+yardGateTwo.position.set(5.85, 0.75, 7.23);
+
+scene.add(yardGate);
+yardGate.rotateY(Math.PI / 5);
+yardGate.position.set(4.38, 0.75, 7.38);
 
 function animate()
 {
