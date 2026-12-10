@@ -384,21 +384,6 @@ lamp.position.set(9.5, 0)
 
 // Задача А04 - Не е използван ИИ.
 material = new THREE.MeshStandardMaterial({color: 0x6F4E37});
-var plank = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1, 0.2), material);
-
-var holeOne = new THREE.Mesh(new THREE.BoxGeometry());
-holeOne.position.set(0, 1, -0.2);
-holeOne.rotateX(Math.PI / 4);
-
-var holeTwo = new THREE.Mesh(new THREE.BoxGeometry());
-holeTwo.position.set(0, 1, 0.2);
-holeTwo.rotateX(-Math.PI / 4);
-
-csg = new CSG();
-csg.subtract([plank, holeOne, holeTwo]);
-var cutPlank = csg.toMesh();
-var cutPlankRotated = cutPlank.clone();
-cutPlankRotated.rotateY(Math.PI / 2);
 
 var bench = new THREE.Group();
 var benchLeg = (new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.05), material));
@@ -415,6 +400,21 @@ bench.add(benchRest);
 scene.add(bench);
 bench.position.set(2.7, 0.15, 0.7);
 
+var plank = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1, 0.2), material);
+
+var holeOne = new THREE.Mesh(new THREE.BoxGeometry());
+holeOne.position.set(0, 1, -0.2);
+holeOne.rotateX(Math.PI / 4);
+
+var holeTwo = new THREE.Mesh(new THREE.BoxGeometry());
+holeTwo.position.set(0, 1, 0.2);
+holeTwo.rotateX(-Math.PI / 4);
+
+csg = new CSG();
+csg.subtract([plank, holeOne, holeTwo]);
+var cutPlank = csg.toMesh();
+var cutPlankRotated = cutPlank.clone();
+cutPlankRotated.rotateY(Math.PI / 2);
 
 buildFence(-3, -3, -8, 8);
 buildFence(-2.9, 4, 7.7, 7.7);
