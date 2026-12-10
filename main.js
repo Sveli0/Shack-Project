@@ -5,21 +5,21 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
 // Задача А01 - барака. Не е използван ИИ.
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x1C1C1C);
+scene.background = new THREE.Color(0x87CEEB);
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
 camera.position.set(10, 3, 6);
 
-const light = new THREE.DirectionalLight(0xffffff, 0.05);
+const light = new THREE.DirectionalLight(0xffffff, 0.1);
 light.position.set(5, 10, 7);
 scene.add(light);
-const ambientLight = new THREE.AmbientLight(0xffffff, 0);
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.2);
 scene.add(ambientLight);
 
 const renderer = new THREE.WebGLRenderer();
 renderer.setSize(window.innerWidth, window.innerHeight);
 document.body.appendChild(renderer.domElement);
 
-var geometry = new THREE.BoxGeometry(15, 0.1, 11);
+var geometry = new THREE.BoxGeometry(30, 0.1, 30);
 var material = new THREE.MeshStandardMaterial({color: 0xC0C0C0});
 var obj = new THREE.Mesh(geometry, material);
 obj.position.set(5, 0, -2);
@@ -381,6 +381,51 @@ lamp.rotateY(-1.5);
 lamp = lamp.clone();
 scene.add(lamp);
 lamp.position.set(9.5, 0)
+
+// Задача А04 - Не е използван ИИ.
+var plank = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1, 0.2), new THREE.MeshStandardMaterial({color: 0x6F4E37}));
+plank.position.set(-4, 0.5, 2);
+
+var holeOne = new THREE.Mesh(new THREE.BoxGeometry(), material);
+holeOne.position.set(-4, 1.5, 1.8);
+holeOne.rotateX(Math.PI/4);
+
+var holeTwo = new THREE.Mesh(new THREE.BoxGeometry(), material);
+holeTwo.position.set(-4, 1.5, 2.2);
+holeTwo.rotateX(-Math.PI/4);
+
+csg = new CSG();
+csg.subtract([plank, holeOne, holeTwo]);
+var cutPlank = csg.toMesh();
+scene.add(cutPlank);
+
+
+
+buildFence(1,1,0,7);
+
+function buildFence(startX, endX, startY, endY)
+{
+    let distance = 0.4;
+    if(startX == endX)
+    {
+        let position = startY;
+        for(let i = 0; i < (endY - startY) / 2; i++)
+        {
+            obj = cutPlank.clone();
+            scene.add(obj);
+            obj.position.set(startX, position, 0.5);
+            position += distance;
+        }
+    }
+    else
+    {
+        for(i = 0; i < (endX - startX) / 2; i++)
+        {
+
+        }
+    }
+}
+
 
 function animate()
 {
