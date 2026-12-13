@@ -415,6 +415,7 @@
 
         // Задача А04
         // Използван е ИИ за да обърна едната страна на портата огледално.
+        // Добавих пейка, ограда, порта, фонтан, дървета, но ми липсва двуетажна къща.
         material = new THREE.MeshStandardMaterial({ color: 0x6F4E37 });
 
         var bench = new THREE.Group();
@@ -449,12 +450,10 @@
         cutPlankRotated.rotateY(Math.PI / 2);
 
         // Знам, че функцията не е добра, но ми свърши работа
-        function buildFence(startX, endX, startZ, endZ)
-        {
+        function buildFence(startX, endX, startZ, endZ) {
             let distance = 0.4;
             if (startX == endX) {
-                for (let position = startZ; position <= endZ; position += distance)
-                {
+                for (let position = startZ; position <= endZ; position += distance) {
                     obj = cutPlank.clone();
                     scene.add(obj);
                     obj.position.set(startX, 0.5, position);
@@ -467,10 +466,8 @@
                 scene.add(obj);
                 obj.position.set(startX, 0.3, (startZ + endZ) / 2 - 0.2);
             }
-            else if (startZ == endZ)
-            {
-                for (let position = startX; position <= endX; position += distance)
-                {
+            else if (startZ == endZ) {
+                for (let position = startX; position <= endX; position += distance) {
                     obj = cutPlankRotated.clone();
                     scene.add(obj);
                     obj.position.set(position, 0.5, startZ);
