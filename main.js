@@ -493,6 +493,60 @@ scene.add(yardGate);
 yardGate.rotateY(Math.PI / 5);
 yardGate.position.set(4.38, 0.75, 7.38);
 
+var fountain = new THREE.Group();
+
+material = new THREE.MeshStandardMaterial({color: 0xB5ADA0});
+
+var fountainBase = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.05, 0.4), material);
+fountainBase.position.set(0, 0.05, 0);
+fountain.add(fountainBase);
+
+var frontWall = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.2, 0.05), material);
+frontWall.position.set(0, 0.15, 0.175);
+fountain.add(frontWall);
+
+var sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.2, 0.3), material);
+sideWall.position.set(-0.275, 0.15, 0);
+fountain.add(sideWall);
+
+sideWall = sideWall.clone();
+sideWall.position.set(0.275, 0.15, 0);
+fountain.add(sideWall);
+
+var backWall = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.75, 0.075), material);
+backWall.position.set(0, 0.4, -0.1875);
+fountain.add(backWall);
+
+var fountainTop = new THREE.Mesh(new THREE.CylinderGeometry(0.225, 0.225, 0.075, 32), material);
+fountainTop.rotateX(Math.PI / 2);
+fountainTop.position.set(0, 0.775, -0.1875);
+fountain.add(fountainTop);
+
+material = new THREE.MeshStandardMaterial({color: 0x52595D});
+
+var tap = new THREE.Mesh(new THREE.CylinderGeometry(0.0175, 0.0175, 0.1), material);
+tap.rotateX(Math.PI / 2);
+tap.position.set(0, 0.7, -0.1);
+fountain.add(tap);
+
+var tapTwo = new THREE.Mesh(new THREE.CylinderGeometry(0.0175, 0.0175, 0.05), material);
+tapTwo.position.set(0, 0.68, -0.05);
+fountain.add(tapTwo);
+
+var tapHandle = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.0125, 0.0125), material);
+tapHandle.position.set(0, 0.725, -0.075);
+fountain.add(tapHandle);
+
+material = new THREE.MeshStandardMaterial({color: 0x87CEEB, transparent: true, opacity: 0.6});
+
+var water = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.01, 0.3), material);
+water.position.set(0, 0.125, 0);
+fountain.add(water);
+
+scene.add(fountain);
+fountain.position.set(2.73, 0, -1.4);
+fountain.rotateY(Math.PI / 2);
+
 function animate()
 {
     requestAnimationFrame(animate);
