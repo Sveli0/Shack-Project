@@ -382,7 +382,8 @@ lamp = lamp.clone();
 scene.add(lamp);
 lamp.position.set(9.5, 0)
 
-// Задача А04 - Използван е ИИ.
+// Задача А04
+// Използван е ИИ за да обърна едната страна на портата огледално.
 material = new THREE.MeshStandardMaterial({color: 0x6F4E37});
 
 var bench = new THREE.Group();
