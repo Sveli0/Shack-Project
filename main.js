@@ -501,51 +501,101 @@ var fountainBase = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.05, 0.4), materia
 fountainBase.position.set(0, 0.05, 0);
 fountain.add(fountainBase);
 
-var frontWall = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.2, 0.05), material);
-frontWall.position.set(0, 0.15, 0.175);
+var frontWall = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.2, 0.06), material);
+frontWall.position.set(0, 0.15, 0.17);
 fountain.add(frontWall);
 
-var sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.2, 0.3), material);
-sideWall.position.set(-0.275, 0.15, 0);
+var sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.2, 0.32), material);
+sideWall.position.set(-0.27, 0.15, 0);
 fountain.add(sideWall);
 
 sideWall = sideWall.clone();
-sideWall.position.set(0.275, 0.15, 0);
+sideWall.position.set(0.27, 0.15, 0);
 fountain.add(sideWall);
 
-var backWall = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.75, 0.075), material);
-backWall.position.set(0, 0.4, -0.1875);
+var backWall = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.75, 0.08), material);
+backWall.position.set(0, 0.4, -0.18);
 fountain.add(backWall);
 
-var fountainTop = new THREE.Mesh(new THREE.CylinderGeometry(0.225, 0.225, 0.075, 32), material);
+var fountainTop = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.07), material);
 fountainTop.rotateX(Math.PI / 2);
-fountainTop.position.set(0, 0.775, -0.1875);
+fountainTop.position.set(0, 0.77, -0.18);
 fountain.add(fountainTop);
 
 material = new THREE.MeshStandardMaterial({color: 0x52595D});
 
-var tap = new THREE.Mesh(new THREE.CylinderGeometry(0.0175, 0.0175, 0.1), material);
+var tap = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.1), material);
 tap.rotateX(Math.PI / 2);
 tap.position.set(0, 0.7, -0.1);
 fountain.add(tap);
 
-var tapTwo = new THREE.Mesh(new THREE.CylinderGeometry(0.0175, 0.0175, 0.05), material);
+var tapTwo = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.05), material);
 tapTwo.position.set(0, 0.68, -0.05);
 fountain.add(tapTwo);
 
-var tapHandle = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.0125, 0.0125), material);
-tapHandle.position.set(0, 0.725, -0.075);
+var tapHandle = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.01, 0.01), material);
+tapHandle.position.set(0, 0.72, -0.08);
 fountain.add(tapHandle);
 
 material = new THREE.MeshStandardMaterial({color: 0x87CEEB, transparent: true, opacity: 0.6});
 
 var water = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.01, 0.3), material);
-water.position.set(0, 0.125, 0);
+water.position.set(0, 0.13, 0);
 fountain.add(water);
 
 scene.add(fountain);
-fountain.position.set(2.73, 0, -1.4);
 fountain.rotateY(Math.PI / 2);
+fountain.position.set(2.73, 0, -1.4);
+
+var tree = new THREE.Group();
+
+material = new THREE.MeshStandardMaterial({color: 0x654321});
+
+var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.13, 1.2), material);
+trunk.position.set(0, 0.65, 0);
+tree.add(trunk);
+
+material = new THREE.MeshStandardMaterial({color: 0x228B22});
+
+var leaves = new THREE.Mesh(new THREE.SphereGeometry(0.5), material);
+leaves.position.set(0, 1.5, 0);
+tree.add(leaves);
+
+var leftLeaves = new THREE.Mesh(new THREE.SphereGeometry(0.35), material);
+leftLeaves.position.set(-0.3, 1.3, 0);
+tree.add(leftLeaves);
+
+var rightLeaves = new THREE.Mesh(new THREE.SphereGeometry(0.4), material);
+rightLeaves.position.set(0.3, 1.4, 0);
+tree.add(rightLeaves);
+
+scene.add(tree);
+tree.position.set(-1.5, 0, 4);
+
+var treeTwo = new THREE.Group();
+
+material = new THREE.MeshStandardMaterial({color: 0x654321});
+
+var trunkTwo = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 1.5), material);
+trunkTwo.position.set(0, 0.8, 0);
+treeTwo.add(trunkTwo);
+
+material = new THREE.MeshStandardMaterial({color: 0x3D7A28});
+
+var leavesTwo = new THREE.Mesh(new THREE.SphereGeometry(0.45), material);
+leavesTwo.position.set(0, 1.9, 0);
+treeTwo.add(leavesTwo);
+
+var leftLeavesTwo = new THREE.Mesh(new THREE.SphereGeometry(0.4), material);
+leftLeavesTwo.position.set(-0.2, 1.6, 0.1);
+treeTwo.add(leftLeavesTwo);
+
+var rightLeavesTwo = new THREE.Mesh(new THREE.SphereGeometry(0.3), material);
+rightLeavesTwo.position.set(0.3, 1.75, -0.1);
+treeTwo.add(rightLeavesTwo);
+
+scene.add(treeTwo);
+treeTwo.position.set(11.5, 0, 4);
 
 function animate()
 {
